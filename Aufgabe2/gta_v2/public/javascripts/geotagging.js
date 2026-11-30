@@ -134,12 +134,28 @@ class MapManager {
     }
 }
 
-/**
- * TODO: 'updateLocation'
- * A function to retrieve the current location and update the page.
- * It is called once the page has been fully loaded.
- */
-// ... your code here ...
+function updateLocation() {
+    LocationHelper.findLocation((location) => {
+        const latitudeInput = document.getElementById("latitude");
+        latitudeInput.value = location.latitude;
+
+        const longitudeInput = document.getElementById("longitude");
+        longitudeInput.value = location.longitude;
+
+        const discoveryLatitude = document.getElementById("discovery-latitude");
+        discoveryLatitude.value = location.latitude;
+
+        const discoveryLongitude = document.getElementById("discovery-longitude");
+        discoveryLongitude.value = location.longitude;
+
+         // Alten Karten-Platzhalter entfernen
+        const mapImage = document.getElementById("mapView");
+        mapImage.remove();
+
+        const mapText = document.querySelector("#map span");
+        mapText.remove();
+    });
+}
 
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
