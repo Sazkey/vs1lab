@@ -154,10 +154,25 @@ function updateLocation() {
 
         const mapText = document.querySelector("#map span");
         mapText.remove();
+
+        // Karte erstellen
+        const mapManager = new MapManager();
+
+        mapManager.initMap(
+            location.latitude,
+            location.longitude
+        );
+
+        // Marker setzen
+        mapManager.updateMarkers(
+            location.latitude,
+            location.longitude
+        );
+
     });
 }
 
 // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
-    alert("Please change the script 'geotagging.js'");
+    updateLocation();
 });
